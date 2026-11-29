@@ -7,12 +7,12 @@
 // astro:page-load (feature 10). Funciones puras (escapeContext,
 // escapeAction, activeTerm) + wiring con DOM inyectado (initSearchEscape).
 // Reutiliza por import las APIs de la barra (clearQuery/activeQuery, feature
-// 4), de la vista dedicada (removeQueryParam/queryTerm, feature 3) y del
+// 4), de la vista dedicada (clearSearchResults/queryTerm, feature 3) y del
 // panel en vivo (applyLive, feature 5). El contexto se detecta por DOM:
 // [data-search-live] → portada; [data-search-guide] → vista /search.
 
 import { activeQuery, clearQuery, resetQuery } from '../search-bar/search-bar.ts';
-import { queryTerm, removeQueryParam } from '../search-results/search-results-controller.ts';
+import { clearSearchResults, queryTerm } from '../search-results/search-results-controller.ts';
 import { applyLive } from '../search-live/search-live.ts';
 
 export type EscapeContext = 'landing' | 'search' | 'none';
@@ -68,15 +68,7 @@ function clearLanding(root: Element, barRoot: Element | null): void {
 
 function clearSearchView(baseTitle: string, barRoot: Element | null): void {
   if (barRoot !== null) resetQuery(barRoot); // feature 57: la barra precargada también se vacía
-  const rest = removeQueryParam(window.location.search, 'q');
-  window.history.replaceState(null, '', `${window.location.pathname}${rest ? `?${rest}` : ''}`);
-  document.title = baseTitle;
-  toggle('guide', true);
-  for (const name of ['empty', 'list', 'pagination']) toggle(name, false);
-}
-
-function toggle(name: string, visible: boolean): void {
-  document.querySelector(`[data-search-${name}]`)?.toggleAttribute('hidden', !visible);
+  clearSearchResults(baseTitle);
 }
 // REQ-57-05 (feature 57): Escape solo actúa si el foco está en el buscador del
 // header, en el panel en vivo de la portada o en la vista de resultados.

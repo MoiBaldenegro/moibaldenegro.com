@@ -283,3 +283,10 @@ salida real en ambos informes.
 - Añadido el post en español sobre Software Dark Factories con la portada provisional de «Diseño Arquitectónico vs. Diseño Detallado».
 - Las dos pruebas nuevas fallaron por la ausencia del Markdown y pasaron al añadirlo. La suite completa y el build quedaron en verde.
 - La prueba local del Worker confirmó el artículo y su portada, el enlace en `/home`, el índice de búsqueda y el sitemap.
+
+## Sesión 2026-11-29 — Issue #10 «busqueda rota»
+
+- La X de la barra, el botón de la vista y Escape limpian la consulta en `/search` y restauran la guía.
+- La carga diferida del índice descarta respuestas de consultas que dejaron de estar activas.
+- `./init.sh` pasó con la suite completa y el build. Chrome verificó la búsqueda, la paginación y la limpieza en el build local.
+- Evidencia de regresión en `progress/impl_search-clear.md`.

@@ -21,3 +21,4 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 
 - Issue #9: el artículo de prueba vive en `src/content/posts/general/02-software-dark-factories.md`. Su portada provisional comparte `arch-entry_05.webp` con otro artículo. Para cambiarla, basta actualizar `img` con el nombre de una imagen en `public/assets/content/`.
 - En Windows, si el entorno aislado rechaza el propietario del checkout y la caché global de Wrangler, se puede ejecutar `bash ./init.sh` con `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`, `GIT_CONFIG_VALUE_0` con la ruta del repo en formato POSIX y `XDG_CONFIG_HOME` dentro de `node_modules/.cache/`.
+- Issue #10. `clearSearchResults` sincroniza URL, título, guía y anuncio para la X, el botón de resultados y Escape en `/search?q=…`. Conserva `history.state` para el router de Astro. El controlador comprueba la vista y la consulta antes de aplicar el índice diferido.
