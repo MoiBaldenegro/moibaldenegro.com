@@ -277,3 +277,9 @@ salida real en ambos informes.
 - `tokens.css` define `--color-danger` y `--color-success` (paleta semántica de MXVI), que leen las
   hojas nuevas: REQ-10-08 lo detectó al sincronizar.
 - `./init.sh` en verde. Regresión visual: 0 % en las 24 capturas (about 0.002 %, ruido conocido).
+
+## Sesión 2026-11-29 — Issue #9 «Test autopublic»
+
+- Añadido el post en español sobre Software Dark Factories con la portada provisional de «Diseño Arquitectónico vs. Diseño Detallado».
+- Las dos pruebas nuevas fallaron por la ausencia del Markdown y pasaron al añadirlo. La suite completa y el build quedaron en verde.
+- La prueba local del Worker confirmó el artículo y su portada, el enlace en `/home`, el índice de búsqueda y el sitemap.
